@@ -1,17 +1,15 @@
 import sys
 from pathlib import Path
 
-# Dictionaries preserve insertion order, so WAYPOINTS.keys() return the correct pattern.
 # Values are the distance traveled from red
 WAYPOINTS = {
             "r": 6,
-            "o": 1,
-            "y": 2,
-            "g": 3,
-            "b": 4,
             "v": 5,
+            "b": 4,
+            "g": 3,
+            "y": 2,
+            "o": 1,
         }
-
 def parse_data(data: str):
     file = Path(data)
     if not file.exists():
@@ -40,12 +38,11 @@ def part1(program: str) -> int:
 
 def part2(program: str) -> int:
 
-    # We order the program input by their descending distance from red (the starting point).
-    # WAYPOINTS dict will have the red key last. 
-    # (Result is a tuple)
-    wp_per_priority = sorted(WAYPOINTS.items(), key=lambda item: item[1], reverse=True)
-    # We recreate the program, repeating the colors by how many times they appear in the original input
-    new_program = "".join([color * program.count(color) for color, _ in wp_per_priority])
+    # We already ordered the WAYPOINTS dict by their descending distance from red (the starting point).
+
+    # We recreate the program, repeating the colors by how many times they appear in the original input,
+    # in the same order as the WAYPOINTS keys.
+    new_program = "".join([color * program.count(color) for color in WAYPOINTS])
 
     # We execute the same algorithm as in part 1
     return part1(new_program)
